@@ -1,0 +1,54 @@
+import pandas as pd
+import numpy as np
+import re
+
+# Read CSV / Excel file
+# df = pd.read_excel("students.xlsx")   # for Excel
+df = pd.read_csv("students.csv")       # for CSV
+
+# ----------------------------
+# 1. Remove duplicate rows
+df.drop_duplicates(inplace=True)
+
+# 2. Trim spaces from string columns
+df = df.applymap(lambda x: x.strip() if isinstance(x, str) else x)
+
+# 3. Handle missing values
+df.replace(r'^\s*$', np.nan, regex=True, inplace=True)   # empty/whitespace → NaN
+df.dropna(subset=["Name", "Age", "Phone"], inplace=True) # drop rows missing key info
+
+# 4. Fix name formatting (capitalize first letter)
+df["Name"] = df["Name"].str.title().str.replace(r'[^a-zA-Z ]', '', regex=True)
+
+# 5. Validate Age (between 3–25 only, others NaN)
+df["Age"] = pd.to_numeric(df["Age"], errors="coerce")
+df.loc[(df["Age"] < 3) | (df["Age"] > 25), "Age"] = np.nan
+
+# 6. Clean Gender column
+df["Gender"] = df["Gender"].str.lower().map({
+    "male": "Male", "m": "Male", "boy": "Male",
+    "female": "Female", "f": "Female", "girl": "Female"
+})
+df["Gender"].fillna("Other", inplace=True)
+
+# 7. Validate phone numbers (10-digit, all numeric, no leading 0)
+df["Phone"] = df["Phone"].astype(str).str.replace(r'\D', '', regex=True)  # keep digits only
+df.loc[~df["Phone"].str.match(r'^[1-9]\d{9}$'), "Phone"] = np.nan
+
+# 8. Validate email format
+df.loc[~df["Email"].str.contains(r'^[\w\.-]+@[\w\.-]+\.\w+$', na=False), "Email"] = np.nan
+
+# 9. Validate Grade (only A–F allowed or numeric 1–12)
+valid_grades = list("ABCDEF") + list(map(str, range(1, 13)))
+df.loc[~df["Grade"].astype(str).isin(valid_grades), "Grade"] = np.nan
+
+# 10. Drop rows still with too many missing values
+df.dropna(thresh=len(df.columns)//2, inplace=True)
+
+# ----------------------------
+# Save cleaned file
+df.to_csv("students_cleaned.csv", index=False)
+print("✅ Data cleaned and saved to students_cleaned.csv")
+
+# Optional: Show sample
+print(df.head())

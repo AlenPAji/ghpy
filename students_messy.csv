@@ -1,0 +1,26 @@
+Name,Age,Gender,Email,Phone,Grade,Address
+ Alice ,15,Male,alice@example.com,9876543210,A,Street 1
+bob,sixteen,m,bob[at]mail.com,12345,B,Street 2
+CHARLIE!!,30,FEMALE,charlie@,abcdefghij,Ten,   
+,5,f,,,,
+  dAviD  ,,Girl,david@mail.com, 987654321 ,C,Street 5
+Eve,-1,Boy,eve@mail,0000000000, -5 ,Street 6
+   ,  ,,   ,   ,   ,    
+123,12,??,frank123@gmail.com,9999999999,12,Street 8
+frank,200,male ,grace@@test.com,1234567890123,G,####
+Grace,10,F,boy@mail.org,  8888888888,abc,  Street 10
+BOY,abc,unknown,??,abcd1234,1,
+???,16,  ,  ,,F,Street 12
+  ,,other,other@domain,77777,  ,Unknown
+  Anna, ,F,anna@mail.com, ,A,Street 13
+   , , , , , , 
+  Tom,18,Male, ,1234567890,B, 
+   , , , , , , 
+  Lucy, , ,lucy@mail.com, , , 
+  robert123,20,Male,robert@mail.com,9876543211,A,Street 14
+  MARY-ANN,19,Female,maryann@mail.com,9876543212,B,Street 15
+    j@ne  ,17,Female,jane@mail.com,9876543213,C,Street 16
+  Mike O'Neil,18,K,mike@mail.com,9876543214,G,Street 17
+  12345,21,Male,num@mail.com,9876543215,E,Street 18
+ Alice ,15,Male,alice@example.com,9876543210,A,Street 1
+Grace,10,F,boy@mail.org,  8888888888,abc,  Street 10

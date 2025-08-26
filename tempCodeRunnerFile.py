@@ -1,0 +1,1 @@
+df["Age"].replace(25, 26, inplace=True) 
